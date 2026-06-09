@@ -58,3 +58,29 @@
     cursor: pointer;
     
 }
+
+.shimmer-container{
+    display: flex;
+    flex-wrap: wrap;
+    
+    
+}
+
+.card {
+    margin: 10px;
+    height: 400px;
+    width: 200px;
+    background-color: azure;
+   
+}
+
+.login{
+    padding: 0 20px;
+    cursor: pointer;
+    margin: 5px;
+
+}
+
+.filter{
+    display: flex;
+}
