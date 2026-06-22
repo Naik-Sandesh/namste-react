@@ -3,16 +3,15 @@ import { CDN_URL } from "./utils/constants";
  const RestaurantCard = (props) => {
   const { resData } = props;
 
-  console.log("sandesh",resData)
 
   const {
     name,
     cuisines,
     costForTwo,
     avgRating,
-    deliveryTime,
+    sla,
     cloudinaryImageId,
-  } = resData
+  } = resData.info
 
 
   return (
@@ -25,8 +24,8 @@ import { CDN_URL } from "./utils/constants";
       <h3>{name}</h3>
       <h4>{cuisines.join(", ")}</h4>
       <h4>{avgRating} Stars</h4>
-      <h4>{costForTwo / 100} FOR TWO</h4>
-      <h4>{deliveryTime} min</h4>
+      <h4>{costForTwo } </h4>
+      <h4>{sla.slaString} </h4>
     </div>
   );
 };

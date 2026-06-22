@@ -2,6 +2,8 @@ import RestaurantCard from "./RestaurantCard";
 import { restrautList } from "./utils/mockData";
 import { useEffect, useState } from "react";
 import Shimmer from "./Shimmer";
+import { Link } from "react-router-dom";
+import useOnlineStatus from "./utils/useOnlineStatus"
 
 export const Body = () => {
   const [listOfRestaurants, setlistOfRestaurants] = useState([]);
@@ -14,21 +16,20 @@ export const Body = () => {
 
   const fetchData = async () => {
     const data = await fetch(
-      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=12.9351929&lng=77.62448069999999&page_type=DESKTOP_WEB_LISTING",
+      "https://corsproxy.io/?https://www.swiggy.com/dapi/restaurants/list/v5?lat=12.9351929&lng=77.62448069999999&page_type=DESKTOP_WEB_LISTING",
     );
 
     const json = await data.json();
     setlistOfRestaurants(
-      json.data?.cards[4].card.card.gridElements.infoWithStyle.restaurants.map(
-        (restro) => restro.info
-      ),
-    );
+      json.data?.cards[4].card.card.gridElements.infoWithStyle.restaurants)
     setfilteredResto(
-      json.data?.cards[4].card.card.gridElements.infoWithStyle.restaurants.map(
-        (restro) => restro.info
-      ),
+      json.data?.cards[4].card.card.gridElements.infoWithStyle.restaurants
     );
   };
+
+  const onlineStatus = useOnlineStatus()
+
+  if(onlineStatus == false ) return <h1>oopss no internet connection....</h1>
 
   return listOfRestaurants == 0 ? (
     <Shimmer />
@@ -41,11 +42,12 @@ export const Body = () => {
             className="search-box"
             value={searchtext}
             onChange={(e) => setSearchText(e.target.value)}
+            
           />
           <button
             onClick={() => {
               const filteredRestaurant = listOfRestaurants.filter((resto) =>
-                resto.name
+                resto.info.name
                   .toLowerCase()
                   .includes(searchtext.toLocaleLowerCase()),
               );
@@ -69,7 +71,7 @@ export const Body = () => {
       </div>
       <div className="res-container">
         {filteredResto.map((resto) => (
-          <RestaurantCard key={resto.id} resData={resto} />
+          <Link to= {"/restaurant/" + resto.info.id} key= {resto.info.id}><RestaurantCard key={resto.info.id} resData={resto} /></Link>
         ))}
       </div>
     </div>
